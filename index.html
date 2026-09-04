@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-bq-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockQuotes</title>
+<meta name="description" content="Random quotes from a folder of Markdown files, shown as a ticker or a welcome dialog.">
+<meta name="theme-color" content="#0c1014">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="libs/blockquotes/blockquotes.css" id="bq-stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <p class="eyebrow">BlockQuotes 1.1.0</p>
+  <h1>Random quotes,<br>read from Markdown.</h1>
+  <p class="lede">
+    Drop a folder of Markdown files next to your page and show what's in it,
+    either as a ticker along one edge or as a welcome dialog. Change anything
+    below and the ticker rebuilds live.
+  </p>
+
+  <div class="rack">
+    <span class="screw bl"></span><span class="screw br"></span>
+    <span class="rack-legend">Ticker</span>
+
+    <div class="controls">
+      <label class="control">
+        <span>Position</span>
+        <select id="position">
+          <option value="bottom" selected>Bottom</option>
+          <option value="top">Top</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Direction</span>
+        <select id="direction">
+          <option value="left" selected>Right to left</option>
+          <option value="right">Left to right</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Mode</span>
+        <select id="mode">
+          <option value="auto" selected>Auto</option>
+          <option value="scroll">Scroll</option>
+          <option value="fade">Fade</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Source</span>
+        <select id="source">
+          <option value="">All files</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Speed <b id="speed-value">60</b> px/s</span>
+        <input id="speed" type="range" min="15" max="180" step="5" value="60">
+      </label>
+
+      <label class="control">
+        <span>Theme</span>
+        <select id="theme">
+          <option value="dark" selected>Dark</option>
+          <option value="light">Light</option>
+          <option value="amber">Amber CRT</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="open-dialog">Show welcome dialog</button>
+      <button id="toggle-ticker">Pause ticker</button>
+      <button id="remove-ticker">Remove ticker</button>
+    </div>
+
+    <p class="readout" id="readout">Loading quotes…</p>
+  </div>
+
+  <section>
+    <h2>Loaded files</h2>
+    <div class="sources" id="sources"></div>
+  </section>
+
+  <section>
+    <h2>Usage <span class="hint">reflects the controls above</span></h2>
+
+    <div class="snippet">
+      <button class="snippet__copy" id="copy-usage" type="button">Copy</button>
+<pre><code id="usage"></code></pre>
+    </div>
+
+    <p class="aside">
+      In a real project the loader options belong in one module rather than on
+      every page — <code>js/quotes.js</code> here exports a preconfigured
+      instance. <a href="demo.html">See the minimal integration</a>, which is
+      that import plus one call.
+    </p>
+  </section>
+
+  <section>
+    <h2>Scroll past this</h2>
+    <p class="filler">
+      The page is padded automatically so a fixed ticker never sits on top of
+      your content — scroll to the very bottom and the last line is still
+      readable. Set <code>offsetBody: false</code> if you would rather handle
+      that yourself.
+    </p>
+    <p class="filler">
+      Hover the ticker to pause it, or use the pause button; either satisfies
+      the WCAG requirement that moving text can be stopped. If the visitor has
+      asked for reduced motion, the bar stops scrolling on its own and
+      cross-fades between quotes instead.
+    </p>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockQuotes — minimal integration</title>
+<meta name="description" content="The smallest useful BlockQuotes integration: a ticker and a welcome dialog in three lines.">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<main>
+  <h1>Three lines</h1>
+
+  <p>
+    This page has no configuration of its own. It imports the site's
+    preconfigured instance from <code>js/quotes.js</code> and asks for a
+    ticker. The bar along the bottom is the result.
+  </p>
+
+<pre><code>import { ticker, welcome } from './js/quotes.js';
+
+ticker();
+welcome();</code></pre>
+
+  <p>
+    <button id="welcome" type="button">Show a welcome quote</button>
+  </p>
+
+  <p>
+    No theme is set here, so the ticker and dialog follow your operating
+    system's light or dark preference. Switch it and they follow along.
+    <a href="index.html">The main demo</a> forces dark and adds controls for
+    every option.
+  </p>
+
+  <p class="note">
+    Scroll to the bottom — the page is padded automatically so the fixed bar
+    never covers this last line.
+  </p>
+</main>
+
+<script type="module">
+  // Kept inline because it is the point of the page: this is the whole
+  // integration. Real pages would put it in js/ alongside their other code.
+  import { ticker, welcome } from './js/quotes.js';
+
+  ticker();
+
+  const dialog = welcome({ openOnCreate: false });
+  document.getElementById('welcome').addEventListener('click', () => dialog.open());
+</script>
+</body>
+</html>
