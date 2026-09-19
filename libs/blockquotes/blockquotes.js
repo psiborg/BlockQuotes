@@ -13,7 +13,7 @@
  *   console.log(quotes.random().text);
  *
  * @module blockquotes
- * @version 1.1.0
+ * @version 1.2.1
  */
 
 import { loadQuotes, DEFAULT_FILES } from './loader.js';

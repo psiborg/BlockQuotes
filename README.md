@@ -24,6 +24,7 @@ the top or bottom edge, or as a welcome dialog with a **Next quote** button.
 +---css
 |       app.css         styles for index.html
 |       demo.css        styles for demo.html
+|       settings.css    shared Settings dialog + hamburger
 |
 +---data                your quotes
 |       inspirational.md
@@ -32,6 +33,8 @@ the top or bottom edge, or as a welcome dialog with a **Next quote** button.
 |
 +---js
 |       quotes.js       preconfigured instance shared by both pages
+|       speech.js       Play button — Speechify, with a browser-voice fallback
+|       settings.js     hamburger + Settings dialog, builds its own markup
 |       app.js          wiring for index.html
 |
 \---libs
@@ -234,7 +237,8 @@ const dialog = quotes.dialog({
   rememberChoice: true,   // adds a "Don't show this again" checkbox
   closeOnBackdrop: true,
   openOnCreate: true,
-  filter: { section: 'Systems' }
+  filter: { section: 'Systems' },
+  actions: []             // your own buttons, inserted before Close
 });
 
 dialog.refresh();         // random draw
@@ -255,9 +259,58 @@ a random draw moves the cursor to wherever that quote falls in the running order
 and stepping afterwards carries on from there. Left and right arrow keys do the
 same as the two step buttons.
 
-Below 30rem the words "Previous" and "Next" drop out and the arrows remain, so
-four buttons still fit a phone; the `aria-label` stays either way. When the
+The footer stacks: the "Don't show this again" checkbox takes its own line, and
+every button sits in one right-aligned row that never wraps. On narrow screens
+the buttons shed padding first, then the words "Previous" and "Next" drop out
+and the arrows remain; the `aria-label` stays either way. When the
 filter leaves one quote or none, both step buttons disable themselves.
+
+### Adding your own buttons
+
+`actions` puts buttons of your own between the navigation and Close:
+
+```js
+quotes.dialog({
+  actions: [{
+    label: 'Copy',
+    className: 'bq-button--ghost',   // optional
+    ariaLabel: 'Copy this quote',    // optional
+    onClick: (dialog, button) => {
+      navigator.clipboard.writeText(dialog.quote.text);
+      button.textContent = 'Copied';
+    }
+  }]
+});
+```
+
+The handler receives the dialog, so it can read `dialog.quote`, and its own
+button, so it can show progress in the label. `dialog.actionButtons` returns
+them in the order given.
+
+`js/speech.js` in this project is a worked example: a **Play** button that reads
+the current quote aloud through the [Speechify](https://docs.sws.speechify.com)
+text-to-speech API, falling back to the browser's built-in voice when no key is
+configured. It also listens for the dialog's `quote` and `close` events so
+audio stops when the quote it belongs to leaves the screen.
+
+#### Supplying the key
+
+Speechify API keys are server-side credentials, and a key written into a page's
+JavaScript is a published key. So `demo.html` never ships one. Instead the
+hamburger in the corner opens a Settings dialog (`js/settings.js`, present on
+both pages) where the visitor pastes their own key once; it goes into that browser's `localStorage`
+and nowhere else. The first press of Play opens the same dialog automatically,
+then remembers that it has asked, so the offer happens once and never nags.
+
+That is the right arrangement for a personal tool, not for a site other people
+use: `localStorage` keeps the key out of your repository, but any script running
+on the origin can still read it. For anything public, point `CONFIG.endpoint` in
+`js/speech.js` at a small proxy of your own that holds the key server-side. The
+proxy also settles the cross-origin question, since the API is built for
+server-to-server calls and a browser request to it may simply be refused.
+
+With no key at all the Play button uses the browser's own `SpeechSynthesis`
+voice, which is why `demo.html` works with no setup.
 
 It's a native `<dialog>`, so focus trapping, the backdrop and Escape-to-close
 come from the browser. `frequency` records a visit in `localStorage` (or
@@ -349,6 +402,12 @@ since 2023. There is no IE or legacy Edge story.
 `open` / `close`; `ticker.on(...)` returns an unsubscribe function.
 
 ## Changes
+
+**1.2.1** — dialog footer reworked: the checkbox moved onto its own line and
+the buttons now hold a single non-wrapping row at every width.
+
+**1.2.0** — the dialog takes an `actions` array of extra buttons, placed
+between the navigation and Close, and exposes them as `dialog.actionButtons`.
 
 **1.1.0** — the dialog gained Previous/Next buttons, arrow-key stepping and a
 position readout. `dialog.next()` used to mean "another random quote"; that is

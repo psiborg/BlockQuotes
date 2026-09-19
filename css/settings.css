@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Hamburger trigger and Settings dialog (js/settings.js).
+
+   Shared by index.html and demo.html, so it styles itself from --settings-*
+   tokens with light-theme fallbacks. Each page maps its own palette onto them;
+   see the blocks at the end of app.css and demo.css.
+   ========================================================================== */
+
+.hamburger {
+  position: fixed;
+  /* The library publishes the height it reserved; stay below a top ticker. */
+  top: calc(1rem + var(--bq-ticker-space-top, 0px));
+  right: 1rem;
+  z-index: 10;
+  display: grid;
+  gap: 4px;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--settings-border, #dde3e9);
+  border-radius: 7px;
+  background: var(--settings-bg, #ffffff);
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--settings-fg, #17202a);
+}
+
+.hamburger:hover {
+  border-color: var(--settings-accent, #2f6f5e);
+}
+
+.settings {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  max-width: min(30rem, calc(100vw - 2rem));
+  color: var(--settings-fg, #17202a);
+}
+
+.settings::backdrop {
+  background: rgb(10 16 20 / 55%);
+}
+
+.settings__panel {
+  background: var(--settings-bg, #ffffff);
+  border: 1px solid var(--settings-border, #dde3e9);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem 1.2rem;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 25%);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.settings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings__title {
+  margin: 0;
+  font-family: var(--settings-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--settings-muted, #5c6b78);
+}
+
+.settings__dismiss {
+  border: 0;
+  background: transparent;
+  color: var(--settings-muted, #5c6b78);
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.35rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.settings__dismiss:hover {
+  background: color-mix(in srgb, var(--settings-fg, #17202a) 8%, transparent);
+  color: var(--settings-fg, #17202a);
+}
+
+.settings__group {
+  margin-top: 1.1rem;
+}
+
+.settings__label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.settings__field {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.settings__input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-family: var(--settings-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.82rem;
+  padding: 0.5rem 0.65rem;
+  color: var(--settings-fg, #17202a);
+  background: color-mix(in srgb, var(--settings-fg, #17202a) 5%, transparent);
+  border: 1px solid var(--settings-border, #dde3e9);
+  border-radius: 6px;
+}
+
+.settings__input:focus-visible {
+  border-color: var(--settings-accent, #2f6f5e);
+}
+
+.settings__reveal {
+  font-family: var(--settings-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 0.7rem;
+  color: var(--settings-muted, #5c6b78);
+  background: transparent;
+  border: 1px solid var(--settings-border, #dde3e9);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.settings__reveal:hover {
+  color: var(--settings-fg, #17202a);
+  border-color: var(--settings-accent, #2f6f5e);
+}
+
+.settings__help {
+  margin: 0.65rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--settings-muted, #5c6b78);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.settings__status {
+  margin: 0.7rem 0 0;
+  font-family: var(--settings-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--settings-muted, #5c6b78);
+  border-left: 2px solid var(--settings-border, #dde3e9);
+  padding-left: 0.7rem;
+}
+
+.settings__status[data-engine="speechify"] {
+  border-left-color: var(--settings-accent, #2f6f5e);
+  color: var(--settings-fg, #17202a);
+}
+
+.settings__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--settings-border, #dde3e9);
+}
+
+.settings__spacer {
+  flex: 1;
+}
+
+.settings__button {
+  font: inherit;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--settings-border, #dde3e9);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--settings-fg, #17202a);
+  cursor: pointer;
+}
+
+.settings__button:hover {
+  border-color: var(--settings-accent, #2f6f5e);
+}
+
+.settings__button--primary {
+  background: var(--settings-accent, #2f6f5e);
+  border-color: var(--settings-accent, #2f6f5e);
+  color: var(--settings-bg, #ffffff);
+  font-weight: 600;
+}
+
+@media (max-width: 26rem) {
+  .settings__footer {
+    flex-wrap: wrap;
+  }
+
+  .settings__spacer {
+    display: none;
+  }
+}

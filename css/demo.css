@@ -100,3 +100,13 @@ button:hover {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* Map this page's palette onto the shared Settings component. */
+:root {
+  --settings-bg: var(--paper);
+  --settings-fg: var(--ink);
+  --settings-muted: var(--ink-dim);
+  --settings-border: var(--rule);
+  --settings-accent: var(--accent);
+  --settings-mono: var(--mono);
+}

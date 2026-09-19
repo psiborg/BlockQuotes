@@ -232,3 +232,15 @@ body.amber .bq {
   --bq-border: #3a2c17;
   --bq-font-quote: var(--mono);
 }
+
+/* Map this page's palette onto the shared Settings component (js/settings.js).
+   The rack aesthetic is darker than the component's defaults, so the panel
+   picks up the same face and edge colours as the control panel above it. */
+:root {
+  --settings-bg: var(--panel);
+  --settings-fg: var(--ink);
+  --settings-muted: var(--ink-dim);
+  --settings-border: var(--panel-edge);
+  --settings-accent: var(--accent);
+  --settings-mono: var(--mono);
+}

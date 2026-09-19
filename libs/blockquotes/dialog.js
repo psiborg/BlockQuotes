@@ -38,7 +38,8 @@ const DEFAULTS = {
   rememberLabel: "Don't show this again",
   closeOnBackdrop: true,
   container: null,
-  filter: null
+  filter: null,
+  actions: []              // extra buttons, inserted before Close
 };
 
 export class QuoteDialog extends Emitter {
@@ -53,6 +54,7 @@ export class QuoteDialog extends Emitter {
   #nextButton;
   #pool = [];
   #index = -1;
+  #actionButtons = [];
   #current = null;
   #destroyed = false;
   #titleId = `bq-dialog-title-${(Math.random() * 1e9).toString(36)}`;
@@ -118,6 +120,20 @@ export class QuoteDialog extends Emitter {
       actions.push(this.#nextButton);
     }
 
+    // Host-supplied buttons sit between the navigation and Close, so Close
+    // stays the last thing in the row wherever they come from.
+    for (const action of o.actions) {
+      const button = el('button', {
+        type: 'button',
+        class: `bq-button ${action.className ?? 'bq-button--ghost'}`,
+        text: action.label ?? 'Action',
+        'aria-label': action.ariaLabel ?? null
+      });
+      button.addEventListener('click', () => action.onClick?.(this, button));
+      this.#actionButtons.push(button);
+      actions.push(button);
+    }
+
     actions.push(
       el('button', {
         type: 'button',
@@ -161,7 +177,7 @@ export class QuoteDialog extends Emitter {
           o.intro ? el('p', { class: 'bq-dialog__intro', text: o.intro }) : null,
           figure,
           el('footer', { class: 'bq-dialog__footer' }, [
-            rememberRow ?? el('span'),
+            rememberRow,
             el('div', { class: 'bq-dialog__actions' }, actions)
           ])
         ])
@@ -340,6 +356,11 @@ export class QuoteDialog extends Emitter {
   /** Zero-based position of the current quote in {@link QuoteDialog#pool}. */
   get index() {
     return this.#index;
+  }
+
+  /** The buttons created from the `actions` option, in the order given. */
+  get actionButtons() {
+    return this.#actionButtons.slice();
   }
 
   destroy() {

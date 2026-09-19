@@ -9,6 +9,8 @@
  */
 
 import quotes, { welcome } from './quotes.js';
+import { playAction } from './speech.js';
+import { initSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
 const readout = $('readout');
@@ -152,9 +154,16 @@ $('copy-usage').addEventListener('click', async (event) => {
   setTimeout(() => { button.textContent = 'Copy'; }, 1600);
 });
 
+// The hamburger, top right — where the Speechify key is pasted.
+const settings = initSettings();
+
 // One dialog, reused. `frequency: 'always'` overrides the house default so the
 // button works every time; `openOnCreate: false` keeps it shut until asked.
-const dialog = welcome({ frequency: 'always', openOnCreate: false });
+const dialog = welcome({
+  frequency: 'always',
+  openOnCreate: false,
+  actions: [playAction({ onMissingKey: settings.promptOnce })]
+});
 
 dialog.on('quote', (quote) => {
   readout.innerHTML = `dialog showing <b>${quote.id}</b> · ${quote.sourceLabel}`;

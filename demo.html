@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlockQuotes — minimal integration</title>
 <meta name="description" content="The smallest useful BlockQuotes integration: a ticker and a welcome dialog in three lines.">
+<link rel="stylesheet" href="css/settings.css">
 <link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
@@ -18,12 +19,36 @@
   </p>
 
 <pre><code>import { ticker, welcome } from './js/quotes.js';
+import { playAction } from './js/speech.js';
+import { initSettings } from './js/settings.js';
+
+const settings = initSettings();
 
 ticker();
-welcome();</code></pre>
+welcome({ actions: [playAction({ onMissingKey: settings.promptOnce })] });</code></pre>
 
   <p>
     <button id="welcome" type="button">Show a welcome quote</button>
+  </p>
+
+  <p>
+    The dialog's buttons run <strong>Previous · Refresh · Next · Play ·
+    Close</strong>. Play reads the quote aloud. With a Speechify key configured
+    it uses their voice; with none it falls back to the voice built into your
+    browser, which is why it works here with no setup. Press it again to stop.
+  </p>
+
+  <p>
+    Play is not a library feature — <code>js/speech.js</code> supplies it
+    through the dialog's <code>actions</code> slot, so BlockQuotes itself never
+    learns what Speechify is.
+  </p>
+
+  <p>
+    To use Speechify's voices you need a key of your own. The first time you
+    press Play, Settings opens so you can paste one; after that it stays out of
+    the way. The hamburger in the corner reopens it whenever you want to change
+    or clear the key.
   </p>
 
   <p>
@@ -43,10 +68,17 @@ welcome();</code></pre>
   // Kept inline because it is the point of the page: this is the whole
   // integration. Real pages would put it in js/ alongside their other code.
   import { ticker, welcome } from './js/quotes.js';
+  import { playAction } from './js/speech.js';
+  import { initSettings } from './js/settings.js';
+
+  const settings = initSettings();
 
   ticker();
 
-  const dialog = welcome({ openOnCreate: false });
+  const dialog = welcome({
+    openOnCreate: false,
+    actions: [playAction({ onMissingKey: settings.promptOnce })]
+  });
   document.getElementById('welcome').addEventListener('click', () => dialog.open());
 </script>
 </body>

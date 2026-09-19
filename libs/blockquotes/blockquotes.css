@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BlockQuotes 1.1.0
+   BlockQuotes 1.2.1
    Everything is scoped to .bq and driven by custom properties, so a host page
    can restyle the ticker and the dialog without touching this file:
 
@@ -500,11 +500,12 @@ html.bq-has-ticker-top {
   color: var(--bq-accent);
 }
 
+/* The checkbox gets its own line; the buttons get one row that never wraps. */
 .bq-dialog__footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8rem;
   margin-top: 1.4rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--bq-border);
@@ -525,15 +526,16 @@ html.bq-has-ticker-top {
 
 .bq-dialog__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
   gap: 0.5rem;
-  margin-left: auto;
 }
 
 .bq-button {
   font: inherit;
   font-size: 0.85rem;
   padding: 0.45rem 0.95rem;
+  white-space: nowrap;
   border-radius: 7px;
   border: 1px solid var(--bq-border);
   background: var(--bq-bg-raised);
@@ -588,23 +590,21 @@ html.bq-has-ticker-top {
   color: inherit;
 }
 
+/* Narrow screens: the row still must not wrap, so the buttons give up
+   padding, then the words "Previous" and "Next" give up their labels. The
+   arrows and the aria-labels stay, so nothing becomes unreachable. */
 @media (max-width: 30rem) {
-  .bq-dialog__footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .bq-dialog__actions {
-    margin-left: 0;
+    gap: 0.35rem;
   }
 
   .bq-button {
-    flex: 1;
+    padding-inline: 0.7rem;
+    font-size: 0.8rem;
   }
 
   .bq-button--nav {
-    flex: 0 0 auto;
-    padding-inline: 0.85rem;
+    padding-inline: 0.55rem;
   }
 
   .bq-button--nav .bq-button__label {
@@ -620,6 +620,21 @@ html.bq-has-ticker-top {
   .bq-ticker__attribution,
   .bq-ticker__source {
     display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .bq-dialog__actions {
+    gap: 0.25rem;
+  }
+
+  .bq-button {
+    padding-inline: 0.55rem;
+    font-size: 0.75rem;
+  }
+
+  .bq-button--nav {
+    padding-inline: 0.45rem;
   }
 }
 
