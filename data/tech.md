@@ -39,3 +39,11 @@
 > Mass bends spacetime.
 > Curved spacetime directs motion.
 > Motion and time are intertwined descriptions of reality.
+
+> Any sufficiently advanced technology is indistinguishable from magic. –Arthur C. Clarke
+
+> There are only two industries that call their customers 'users': illegal drugs and software. –Edward Tufte
+
+> Whether it is to be utopia or oblivion (dystopia) will be a touch-and-go relay race up to the final moment... –Buckminster Fuller
+
+> We live in a world in which a tree is worth more, financially, dead than alive. Now we're the tree, our attention can be mined. We are more profitable to a corporation if we're spending time staring at a screen, staring at an ad, than if we're spending that time living our life in a rich way. –Justin Rosenstein, The Social Dilemma (2010)
