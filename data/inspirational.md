@@ -286,3 +286,5 @@
 > "Big talk separates us, but small talk connects us." –Trevor Noah
 
 > Gossip might buy you attention, but discretion buys you trust.
+
+> "Intelligence means making hard problems easy." –David Krakauer
