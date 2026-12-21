@@ -288,3 +288,9 @@
 > Gossip might buy you attention, but discretion buys you trust.
 
 > "Intelligence means making hard problems easy." –David Krakauer
+
+> "Yesterday is history, tomorrow is a mystery, but today is a gift, that is why it is called the present." –Master Oogway (from Kung Fu Panda)
+
+> "When will you realize, the more you take, the less you have." –Master Oogway (from Kung Fu Panda)
+
+> "Your mind is like this water, my friend. When it is agitated, it becomes difficult to see, But if you allow it to settle, the answer becomes clear." –Master Oogway (from Kung Fu Panda)
